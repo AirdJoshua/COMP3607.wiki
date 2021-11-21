@@ -1,0 +1,77 @@
+
+Group Members:
+Brandon Bharath – 816020909
+Joshua Aird – 816021566
+Kemeisha Wilson – 816020815
+Tevon Thatcher – 816019492
+
+
+# Introduction/Reasons
+The myElearning platform of the UWI is used by both students and staff alike to provide
+an online place for lecturers to deliver their course content to students. However, a
+problem arises when students need to upload files to the platform. Sometimes students
+may not name their files correctly, or may not know how to name their uploaded files
+according to a convention. This makes it hard for lecturers and markers to organize
+student files. The proposed project involves the construction of a sub-system for the
+platform that is responsible for renaming files that have been submitted by students to
+the platform. The system would rename files that are of a certain convention, to conform
+to a convention accepted by myElearning. In many situations, students may upload
+documents to the platform using any naming method they desire, if they are not given
+one by their lecturer. Therefore, the purpose of creating this system is to reduce the
+time and effort spent by lecturers trying to organize uploaded files. Another expected
+benefit of the system would be the reduced worry placed on students in not knowing
+how to name their upload files.
+
+
+
+
+
+
+
+
+
+Objectives
+The system will accept a PDF file named according to convention 1, as well as an excel
+document that will contain the information of the students in the class. It will then parse
+the name of the PDF file, match that file to a student in the provided CSV file if they
+exist and rename the file according to convention 2 using the information stored in the
+CSV file. This process will be repeated for each PDF file in the folder. While doing this,
+the system will keep track of any missing, or duplicated submissions found.
+Assumptions
+● The system will not parse a file that does not have a name that follows
+convention 1.
+● The CSV file will contain the information necessary for the program to generate a
+filename that follows convention 2.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Success Criteria
+The success of this project will be measured by these three points;
+● The CSV file must conform to convention two when the program is completed.
+● We must successfully evaluate the system's performance with adequate test
+cases.
+● The finished code developed should follow all SOLID design principles and at
+least two design patterns.
+
+
+Constraints/Risks
+A time constraint will be dealt with during the development of this system. As this project
+must be developed before the 17th of November, careful planning and time management
+must be utilized if the implementation is to be finished by the deadline. Additionally, the
+project milestones are unclear as requirements may change over the development
+process, or initial estimates may be too conservative or ambitious. To combat this, the
+agile development method will be used to minimise these risks as it allows for a flexible
+schedule and adaptive planning of milestones.
