@@ -1,10 +1,6 @@
 # Major Requirements 
 
 
-
-
-
-
 # Use Cases
 
 
