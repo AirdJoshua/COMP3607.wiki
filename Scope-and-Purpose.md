@@ -1,4 +1,4 @@
-Objectives
+# Objectives
 The system will accept a PDF file named according to convention 1, as well as an excel
 document that will contain the information of the students in the class. It will then parse
 the name of the PDF file, match that file to a student in the provided CSV file if they
@@ -26,7 +26,7 @@ filename that follows convention 2.
 
 
 
-Success Criteria
+# Success Criteria
 The success of this project will be measured by these three points;
 ● The CSV file must conform to convention two when the program is completed.
 ● We must successfully evaluate the system's performance with adequate test
@@ -35,7 +35,7 @@ cases.
 least two design patterns.
 
 
-Constraints/Risks
+# Constraints/Risks
 A time constraint will be dealt with during the development of this system. As this project
 must be developed before the 17th of November, careful planning and time management
 must be utilized if the implementation is to be finished by the deadline. Additionally, the
