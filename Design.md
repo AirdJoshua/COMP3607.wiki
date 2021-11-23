@@ -127,4 +127,271 @@ public class RenameFiles implements IContainer {
 
 ```
 ## Strategy 
+Strategy pattern, allows its algorithms to be changed at run time. The traits of the Strategy Design pattern are the interface, algorithms that implement that interface and context. The reasons we chose the Strategy Design for the project. 
+1. We needed  to use several algorithms with variations.(example Convention2RenameStrategy,NoConventionRenameStragtegy and Convention1to2Strategy). These 3 classes have related behaviors. We needed to use a concrete class to implement the algorithm.
+2.There are conditional statements around several related algorithms.
+
+### Benefits of using Strategy
+1. Clean code because you separate the classes instead of having one big class. 
+2. Easy to switch between different algorithms in runtime.
+
+### Disadvantages of using Strategy
+1. In order to select the right strategy for the situation the application needs to be aware of the strategies. 
+2. In most cases, the application configures the Context with the required Strategy object. Therefore, the application needs to create and maintain two objects in place of one.
+
+
+### All uses of Iterator in project 
+
+The code below IChangeName class is the interface. This contains the methods changePDFName and FindStudent which are implemented by the 3 algorithms Convention2RenameStrategy,NoConventionRenameStragtegy and Convention1to2Strategy.
+
+```
+package com.groupassignment;
+
+public interface IChangeName{
+    public Student changePdfName();
+    public Student findStudent(String fullname);
+}
+```
+This code below, Convention1to2Strategy implements the interface above. This class is one of 3 that can be used by the concrete class to implement the algorithm.
+```
+**public class Convention1To2Strategy implements IChangeName{**
+    **private File oldFilename;**
+    **private List<Student> list;**
+
+    public Convention1To2Strategy(File file, List<Student> students) {
+        this.oldFilename = file;
+        this.list = students;
+    }
+
+    @Override
+    public Student changePdfName(){
+        Student student;
+        Path toBeRenamedPath = Paths.get(oldFilename.getPath());
+        String newFilename;
+        Scanner scan;
+        String fileName = oldFilename.getName();
+        try {
+            scan = new Scanner(fileName);
+        } catch (Exception e) {
+            System.out.println("File not found");
+            return null;
+        }
+        scan.useDelimiter("_");
+        //read myElearning code
+        scan.next();
+        //read first and last names
+        
+        String originalName = "";
+
+        while(scan.hasNext()){
+            originalName = scan.next();
+        }
+
+        student = findStudent(fileName.replaceAll("\\s", "").toLowerCase());
+
+        if(student != null){
+            newFilename = student.getFullName()+"_"+ student.getIdentifier()+"_"+"assignsubmission_file_"+ originalName;
+            scan.close();
+            try{
+                File renamedFiles =new File("filesToRename/renamedFiles/");
+                if(!renamedFiles.exists()){
+                    renamedFiles.mkdir();
+                }
+                Files.copy(toBeRenamedPath, (new File("filesToRename/renamedFiles/" + newFilename).toPath()), StandardCopyOption.REPLACE_EXISTING);
+                return student;
+            }
+            catch(Exception e){
+                e.printStackTrace();    
+            }
+        }
+        scan.close();  
+        return null; 
+    }
+
+    public Student findStudent(String fileName) {
+        if(fileName == null){
+            return null;
+        }
+        for(Student s: list){
+            if(fileName.contains(s.getIdentifier().replaceAll("\\s", "").toLowerCase())){
+                return s;
+            }
+        }
+        return null;
+    }
+}
+```
+```
+package com.groupassignment;
+
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.List;
+import java.util.Scanner;
+
+public class Convention2RenameStrategy implements IChangeName {
+    private File oldFilename;
+    private List<Student> list;
+
+    public Convention2RenameStrategy(File file, List<Student> students) {
+        this.oldFilename = file;
+        this.list = students;
+    }
+
+    @Override
+    public Student changePdfName(){
+        Student student;
+        Path toBeRenamedPath = Paths.get(oldFilename.getPath());
+        String name;
+        String fullname;
+        String newFilename;
+        String originalName = "";
+        Scanner scan;
+        
+        try {
+            scan = new Scanner(oldFilename.getName());
+        } catch (Exception e) {
+            System.out.println("File not found");
+            return null;
+        }
+        scan.useDelimiter("_");
+        name = scan.next();
+        //read identifier
+        scan.next();
+
+        //read assignSubmissionFile
+        scan.next();
+        scan.next();
+        fullname = name;
+
+        while(scan.hasNext()){
+            originalName += scan.next();
+        }
+        
+
+        student = findStudent(fullname);
+        if(student != null){
+            newFilename = student.getFullName()+"_"+ student.getIdentifier()+"_"+"assignsubmission_file"+"_"+ originalName;
+            scan.close();
+            try{
+                File renamedFiles =new File("filesToRename/renamedFiles/");
+                if(!renamedFiles.exists()){
+                    renamedFiles.mkdir();
+                }
+                Files.copy(toBeRenamedPath, (new File("filesToRename/renamedFiles/" + newFilename).toPath()), StandardCopyOption.REPLACE_EXISTING);
+                return student;
+            }
+            catch(Exception e){
+                e.printStackTrace();    
+            }
+        }
+        scan.close();  
+        return null; 
+    }
+
+    public Student findStudent(String fullname) {
+        if(fullname == null){
+            return null;
+        }
+        for(Student s: list){
+            if(s.getFullName().replaceAll("\\s", "").toLowerCase().equals(fullname.replaceAll("\\s", "").toLowerCase())){
+                return s;
+            }
+        }
+        return null;
+    }
+}
+```
+```
+package com.groupassignment;
+
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.List;
+
+public class NoConventionRenameStrategy implements IChangeName{
+    private File oldFilename;
+    private List<Student> list;
+
+    public NoConventionRenameStrategy(File file, List<Student> students){
+        this.oldFilename = file;
+        this.list = students;
+    }
+
+    public Student changePdfName() {
+        Student student;
+        Path toBeRenamedPath = Paths.get(oldFilename.getPath());
+        String newFilename;
+        String fileName = oldFilename.getName();
+
+        student = findStudent(fileName.toLowerCase().replaceAll("\\s", ""));
+
+        if (student != null) {
+            newFilename = student.getFullName() + "_" + student.getIdentifier() + "_" + "assignsubmission_file" + "_"
+                    + fileName;
+            try {
+                File renamedFiles =new File("filesToRename/renamedFiles/");
+                if(!renamedFiles.exists()){
+                    renamedFiles.mkdir();
+                }
+                Files.copy(toBeRenamedPath, (new File("filesToRename/renamedFiles/" + newFilename).toPath()), StandardCopyOption.REPLACE_EXISTING);
+                return student;
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        return null;
+    }
+
+    public Student findStudent(String fileName) {
+        if(fileName == null){
+            return null;
+        }
+        for (Student s : list) {
+            if (fileName.contains(s.getIdNumber())) {
+                return s;
+            }
+        }
+
+        for (Student s : list) {
+            if (fileName.replaceAll("\\s", "").toLowerCase().contains(s.getFullName().toLowerCase().replaceAll("\\s", ""))) {
+                return s;
+            }
+        }
+        return null;
+    }
+}
+```
+
+```
+package com.groupassignment;
+
+public class RenameContext{
+    private IChangeName strategy;
+
+    public RenameContext(IChangeName strategy) {
+        this.strategy = strategy;
+    }
+
+    public Student changePdfName() {
+        return strategy.changePdfName();
+    }
+}
+```
+
+# Conformance to SOLID
+1. The Single-responsibility principle: 
+2. The Open–closed principle: 
+3. The Liskov substitution principle:
+4. The Interface segregation principle: 
+5. The Dependency inversion principle:
+
+
+# Class Diagram 
 
