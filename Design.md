@@ -1,5 +1,5 @@
 # Design patterns used
-When going about this project we looked at many different design patterns that would best suit our requirements.As a group we felt that the two design patterns described below that best suited our project were Iterator and Strategy.
+When going about this project we looked at many different design patterns that would best suit our requirements.As a group we felt that the two design patterns that best suited our project were Iterator and Strategy.
 
 ## Iterator 
 The iterator involves several keys traits, iterator, container and concrete classes for each. The iterator pattern is a design pattern in which an iterator is used to traverse a container and access the container's elements. The reasons we chose the Iterator design pattern are:
