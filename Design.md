@@ -1,11 +1,11 @@
 # Design patterns used
-When going about this project we looked at many different design patterns that would best suit our requirements.As a group we felt that the two design patterns described below best suited our requirements.
+When going about this project we looked at many different design patterns that would best suit our requirements.As a group we felt that the two design patterns described below that best suited our project were Iterator and Strategy.
 
 ## Iterator 
 The iterator involves several keys traits, iterator, container and concrete classes for each. The iterator pattern is a design pattern in which an iterator is used to traverse a container and access the container's elements. The reasons we chose the Iterator design pattern are:
 1. We understood that the program would end up being complex and we wanted to hide that from the client.
-2. Any container that supports the Iterator object, can use the Iterator.
-3. The Iterator Design pattern provided us with flexibility, easier implementation, easier testing and reuse of code.
+2. Any containers that supports the Iterator object, can use the Iterator.
+3. The Iterator Design pattern provided us with flexibility, easier implementation, testing and reuse of code.
 
 ### Benefits of using Iterator 
 1. It is a solution to `ConcurrentModificationException`. The Iterator object can remove member object while traversing the collection.
@@ -19,7 +19,7 @@ The iterator involves several keys traits, iterator, container and concrete clas
 
 ### All uses of Iterator in project 
 
-#### The code below is the Iterator interface for the project. This interface contains two methods hasNext(); and File next();
+The code below is the Iterator interface for the project. This interface contains two methods hasNext(); and File next();
 ```
 package com.groupassignment;
 
@@ -124,5 +124,7 @@ public class RenameFiles implements IContainer {
         }
     }
 }
+
 ```
 ## Strategy 
+
