@@ -19,7 +19,7 @@ The iterator involves several keys traits, iterator, container and concrete clas
 
 ### All uses of Iterator in project 
 
-The code below is the Iterator interface for the project. This interface contains two methods hasNext(); and File next();
+#### The code below is the Iterator interface for the project. This interface contains two methods hasNext(); and File next();
 ```
 package com.groupassignment;
 
@@ -40,7 +40,7 @@ public interface IContainer {
     public FileIterator createIterator();
 }
 ```
-
+The code below is for two classes in the iterator design pattern. This is RenameFiles and FilesIterators (Don't be confuse from the interface FileIterator). The RenameFiles implements IContainer while FilesIterators implements FileIterator.
 ```
 package com.groupassignment;
 
