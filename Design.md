@@ -14,7 +14,8 @@ The iterator involves several keys traits, iterator, container and concrete clas
 4. Allows for better system re usability.
 
 ### Disadvantages of using Iterator
-1. Not the best for simple collections.It can be considered overkill for smaller applications but in our case since we can't say for certain how much data the user might place in the collection we implemented Iterator. 
+1. Not the best for simple collections.It can be considered overkill for smaller applications but in our case since we can't say for certain how much data the user might place in the collection we implemented Iterator.
+
 2.Uses more memory than direct element access. 
 
 ### All uses of Iterator in project 
