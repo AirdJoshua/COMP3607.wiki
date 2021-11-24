@@ -10,7 +10,7 @@ Tevon Thatcher – 816019492
 
 # Introduction/Reasons
 
-The myElearning platform of the UWI is used by both students and staff alike to provide
+The University of the West Indies myElearning platform is used by both students and staff alike to provide
 an online place for lecturers to deliver their course content to students. However, a
 problem arises when students need to upload files to the platform. Sometimes students
 may not name their files correctly, or may not know how to name their uploaded files
