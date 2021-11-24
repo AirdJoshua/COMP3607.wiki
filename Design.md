@@ -387,10 +387,17 @@ public class RenameContext{
 ```
 
 # Conformance to SOLID
-1. The Single-responsibility principle: 
-2. The Open–closed principle: 
+1. The Single-responsibility principle: The implementation of the Iterator design pattern helped ensured that this principle was maintained.Every Class in the program has a single responsibility. 
+Example 
+
+ 
+2. The Open–closed principle:The design pattern Strategy helps maintain this principle. By adding a new strategy class that implements the strategy interface it allows for extension with out modification. 
+
+ 
 3. The Liskov substitution principle:
+
 4. The Interface segregation principle: 
+
 5. The Dependency inversion principle:
 
 
