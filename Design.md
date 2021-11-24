@@ -387,10 +387,10 @@ public class RenameContext{
 
 # Conformance to SOLID
 1. The Single-responsibility principle: The implementation of the Iterator design pattern helped ensured that this principle was maintained.Every Class in the program has a single responsibility. 
-Example 
+
 
  
-2. The Open–closed principle:The design pattern Strategy helps maintain this principle. By adding a new strategy class that implements the strategy interface it allows for extension with out modification. Example we want to add a new convention to the program we can do this by simply having a class implement the strategy interface. 
+2. The Open–closed principle:The design pattern Strategy helps maintain this principle. By adding a new strategy class that implements the strategy interface it allows for extension with out modification. Example, if we want to add a new convention to the program we can do this by simply having a class implement the strategy interface. 
 ```
 
 public class NewConvention implements IChangeName{
@@ -433,8 +433,8 @@ public class RenameContext{
                     result = renameContext.changePdfName();
 ```
 
-4. The Interface segregation principle:All classes use the interface methods that they need. No classes contain any unnecessary methods.
-If we look at : 
+4. The Interface segregation principle: All classes use the interface methods that they need. No classes contain any unnecessary methods.
+Take a look at : 
 Convention1To2Strategy.java
 Convention2RenameStrategy.java 
 NoConventionRenameStrategy.java 
