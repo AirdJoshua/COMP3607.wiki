@@ -462,4 +462,4 @@ They all utilize the method from the interface they are implementing from.
 
 # Class Diagram 
 
-<a href="https://ibb.co/3y1T71H"><img src="https://i.ibb.co/kgKGxKF/class-OOP2-drawio.png" alt="class-OOP2-drawio" border="0"></a>
+<a href="https://ibb.co/y0DzF3B"><img src="https://i.ibb.co/b1x45fR/Class-OOP2-drawio-1.png" alt="Class-OOP2-drawio-1" border="0"></a>
