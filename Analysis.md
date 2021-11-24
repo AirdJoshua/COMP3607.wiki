@@ -9,7 +9,7 @@
 ###  Use Case 1: 
 Actor(s):Lecturer
 
-A student presents the lecturer with a drive that contains the assignment submissions for his group as they were unable to access myElearning to upload the project there. As a result of this, the files submitted by the student do not follow a naming convention. The lecturer would like to get these files in the myElearning system so they use the FileFixer application. The lecturer places the zip file containing the files in the filesToRename folder of the FileFixer application. She also places a CSV file containing the relevant information named studentData.csv into the studentDataSheet folder. After running FileFixer, she gets the files renamed to the convention that is accepted by myElearning.
+A student presents the lecturer with a drive that contains the assignment submissions for his group as they were unable to access myElearning to upload the project there. As a result of this, the files submitted by the student do not follow a naming convention. The lecturer would like to get these files in the myElearning system so they use the FileFixer application. The lecturer places the zip file containing the files in the filesToRename folder of the FileFixer application. She also places a CSV file containing the relevant information named studentData.csv into the studentDataSheet folder. After running FileFixer, she gets the files renamed to the convention that is accepted by myElearning, or no students were found and therefore no files are renamed.
 
 ### Use Case 2: 
 Actor(s):Lecturer
