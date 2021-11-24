@@ -1,20 +1,19 @@
 # Design patterns used
-When going about this project we looked at many different design patterns that would best suit our requirements.As a group we felt that the two design patterns that best suited our project were Iterator and Strategy.
+When going about this project we looked at many different design patterns that would best suit our requirements. As a group we felt that the two design patterns that best suited our project were Iterator and Strategy.
 
 ## Iterator 
 The iterator involves several keys traits, iterator, container and concrete classes for each. The iterator pattern is a design pattern in which an iterator is used to traverse a container and access the container's elements. The reasons we chose the Iterator design pattern are:
-1. We understood that the program would end up being complex and we wanted to hide that from the client.
-2. Any containers that supports the Iterator object, can use the Iterator.
+1. We understood that we would need to read several types of files and the iterator pattern offered the necessary functionality to create an abstraction of these files.
 3. The Iterator Design pattern provided us with flexibility, easier implementation, testing and reuse of code.
 
 ### Benefits of using Iterator 
-1. It is a solution to `ConcurrentModificationException`. The Iterator object can remove member object while traversing the collection.
+1. It is a solution to `ConcurrentModificationException`. The Iterator object can remove member objects while traversing the collection.
 2. Code becomes easier to understand and test. Clean Code is implemented because client does not use a complex interface.
 3. Iterator incorporates the Single Responsibility and Open/Closed SOLID principles.
-4. Allows for better system re usability.
+4. Allows for better system re-usability.
 
 ### Disadvantages of using Iterator
-1. Not the best for simple collections.It can be considered overkill for smaller applications but in our case since we can't say for certain how much data the user might place in the collection we implemented Iterator.
+1. Not the best for simple collections. It can be considered overkill for smaller applications but in our case since we can't say for certain how much data the user might place in the collection we implemented Iterator.
 
 2.Uses more memory than direct element access. 
 
@@ -129,7 +128,7 @@ public class RenameFiles implements IContainer {
 ```
 ## Strategy 
 Strategy pattern, allows its algorithms to be changed at run time. The traits of the Strategy Design pattern are the interface, algorithms that implement that interface and context. The reasons we chose the Strategy Design for the project. 
-1. We needed  to use several algorithms with variations.(example Convention2RenameStrategy,NoConventionRenameStragtegy and Convention1to2Strategy). These 3 classes have related behaviors. We needed to use a concrete class to implement the algorithm.
+1. We needed to use several algorithms with variations.(example Convention2RenameStrategy,NoConventionRenameStragtegy and Convention1to2Strategy). These 3 classes have related behaviors. We needed to use a concrete class to implement the algorithm.
 2.There are conditional statements around several related algorithms.
 
 ### Benefits of using Strategy
