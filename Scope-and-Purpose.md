@@ -32,11 +32,13 @@ filename that follows convention 2.
 
 # Success Criteria
 The success of this project will be measured by these three points;
-● The CSV file must conform to convention two when the program is completed.
-● We must successfully evaluate the system's performance with adequate test
+* All PDFs that conform to convention 1 will be convert to convention 2 and be accepted by myelearning. 
+*  We must successfully evaluate the system's performance with adequate test
 cases.
-● The finished code developed should follow all SOLID design principles and at
-least two design patterns.
+*  The finished code developed should follow all SOLID design principles and have
+ two design patterns.
+* Complete the all sample cases miss provided. 
+
 
 
 # Constraints/Risks
@@ -45,5 +47,5 @@ must be developed before the 17th of November, careful planning and time managem
 must be utilized if the implementation is to be finished by the deadline. Additionally, the
 project milestones are unclear as requirements may change over the development
 process, or initial estimates may be too conservative or ambitious. To combat this, the
-agile development method will be used to minimise these risks as it allows for a flexible
+agile development method will be used to minimize these risks as it allows for a flexible
 schedule and adaptive planning of milestones.
