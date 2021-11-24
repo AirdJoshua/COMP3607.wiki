@@ -5,9 +5,11 @@ the name of the PDF file, match that file to a student in the provided CSV file 
 exist and rename the file according to convention 2 using the information stored in the
 CSV file. This process will be repeated for each PDF file in the folder. While doing this,
 the system will keep track of any missing, or duplicated submissions found.
-Assumptions
-● The system will not parse a file that does not have the name or ID of a student
-● The CSV file will contain the information necessary for the program to generate a
+
+
+## Assumptions
+* The system will not parse a file that does not have the name or ID of a student
+* The CSV file will contain the information necessary for the program to generate a
 filename that follows convention 2.
 
 
