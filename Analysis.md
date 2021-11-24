@@ -16,11 +16,12 @@ Actor(s):Lecturer
 
 A lecturer receives an email from a student explaining that they did not submit their assignment and attached to that email is an assignment document. Before responding to the email, the lecturer decides to check whether the student originally sent their assignment document. The lecturer opens FileFixer and adds all of the originally submitted files to the filesToRename folder. He adds the studentData.csv file containing the student data for the entire class to the studentDataSheet folder. After running fileFixer, he sees that the student’s submission is indeed missing from the original submissions. He responds to the student accordingly.
 
-### Use case 3:
+### Use Case 3:
 Actor(s):Lecturer
 
- A lecturer checks the submission box of his assignment after the due date as he would like to mark these assignments. He downloads all of the files in a zipped folder and places the zipped folder in the filesToRename folder. He retrieves a csv file that contains the student information for that relevant course and places it in the studentDataSheet folder. But unbeknownst to him, he selects the wrong file. He runs FileFixer but as a result of the wrong csv file, the program outputs a file that says that all of the students’ submissions are missing.
+ A lecturer checks the submission box of his assignment after the due date as he would like to mark these assignments. He downloads all of the files in a zipped folder and places the zipped folder in the filesToRename folder. He then retrieves a csv file that contains all the student information for that relevant course and places it in the studentDataSheet folder. However unbeknownst to him, he has selected the wrong file. He then runs FileFixer, but as a result of the wrong csv file being used, the program outputs a file that says that all of the students’ submissions are missing.
 
+Outcome: A file indicating that every student in the class has not submitted their assignment.
 
 # Target User
 The Target User for the program are UWI Lecturers using the Myelearning platform. 
