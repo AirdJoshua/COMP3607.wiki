@@ -406,6 +406,33 @@ public class NewConvention implements IChangeName{
  
 3. The Liskov substitution principle:
 
+```
+package com.groupassignment;
+
+public class RenameContext{
+    private IChangeName strategy;
+
+    public RenameContext(IChangeName strategy) {
+        this.strategy = strategy;
+    }
+
+    public Student changePdfName() {
+        return strategy.changePdfName();
+    }
+}
+
+```
+```
+ if(data.length >= 2 && data[0].contains(" ") && data[1].length() == 6){
+                renameContext = new RenameContext(new Convention2RenameStrategy(file, students));
+                result = renameContext.changePdfName();
+```
+```
+ if(randomCodes[0].length() == 10 && randomCodes[1].length() == 6){
+                    renameContext = new RenameContext(new Convention1To2Strategy(file, students));
+                    result = renameContext.changePdfName();
+```
+
 4. The Interface segregation principle:All classes use the interface methods that they need. No classes contain any unnecessary methods.
 If we look at : 
 Convention1To2Strategy.java
@@ -423,8 +450,11 @@ public class Convention1To2Strategy implements IChangeName{
     }
 
     @Override
-    public Student changePdfName(){}
+    public Student changePdfName(){....}
+```
+
 They all utilize the method from the interface they are implementing from. 
+
 
 5. The Dependency inversion principle: Open-Close principle and Liskov substitution is maintained in the program hence the dependency inversion principle. 
 
