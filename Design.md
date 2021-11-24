@@ -404,7 +404,7 @@ public class NewConvention implements IChangeName{
 ```
 
  
-3. The Liskov substitution principle:
+3. The Liskov substitution principle: In the renameContext class, we use the IChangeName interface to interchangeably refer to any of the strategies that implement it. This behaviour conforms to the Liskov Substitution principle.
 
 ```
 package com.groupassignment;
