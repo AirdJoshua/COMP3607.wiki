@@ -11,6 +11,9 @@ the system will keep track of any missing, or duplicated submissions found.
 * The system will not parse a file that does not have the name or ID of a student
 * The CSV file will contain the information necessary for the program to generate a
 filename that follows convention 2.
+* The system will not assume any file that appears to be in convention 2 contains correct information so it will reconstruct the file with the data in the csv.
+* Renamed files will be placed in the renamedFiles folder any missing submissions will be noted in the missingStudents.txt file
+* We assume that any pdf with a name/id that does not exist in the csv will be counted as invalid.
 
 
 
