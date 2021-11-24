@@ -434,10 +434,10 @@ public class RenameContext{
 ```
 
 4. The Interface segregation principle: All classes use the interface methods that they need. No classes contain any unnecessary methods.
-Take a look at : 
-Convention1To2Strategy.java
-Convention2RenameStrategy.java 
-NoConventionRenameStrategy.java 
+> Take a look at : 
+* Convention1To2Strategy.java
+* Convention2RenameStrategy.java 
+* NoConventionRenameStrategy.java 
 
 ```
 public class Convention1To2Strategy implements IChangeName{
