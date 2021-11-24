@@ -14,7 +14,7 @@ A student presents the lecturer with a drive that contains the assignment submis
 ### Use Case 2: 
 Actor(s):Lecturer
 
-A lecturer receives an email from a student explaining that they did not submit their assignment and attached to that email is an assignment document. Before responding to the email, the lecturer decides to check whether the student originally sent their assignment document. The lecturer opens FileFixer and adds all of the originally submitted files to the filesToRename folder. He adds the studentData.csv file containing the student data for the entire class to the studentDataSheet folder. After running fileFixer, he sees that the student’s submission is indeed missing from the original submissions. He responds to the student accordingly.
+A lecturer receives an email from a student explaining that they did not submit their assignment and attached to that email is an assignment document. Before responding to the email, the lecturer decides to check whether the student originally sent their assignment document. The lecturer opens FileFixer and adds all of the originally submitted files to the filesToRename folder. He adds the studentData.csv file containing the student data for the entire class to the studentDataSheet folder. After running fileFixer, he sees that the student’s submission is indeed missing from the original submissions. If the student does not show in the missing submissions folder, his submission was among the original submissions. The lecturer responds to the student accordingly.
 
 ### Use Case 3:
 Actor(s):Lecturer
