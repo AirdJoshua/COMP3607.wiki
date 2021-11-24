@@ -390,14 +390,44 @@ public class RenameContext{
 Example 
 
  
-2. The Open–closed principle:The design pattern Strategy helps maintain this principle. By adding a new strategy class that implements the strategy interface it allows for extension with out modification. 
+2. The Open–closed principle:The design pattern Strategy helps maintain this principle. By adding a new strategy class that implements the strategy interface it allows for extension with out modification. Example we want to add a new convention to the program we can do this by simply having a class implement the strategy interface. 
+```
+
+public class NewConvention implements IChangeName{
+    private File oldFilename;
+    private List<Student> list;
+
+    public NewConventionStrategy(File file, List<Student> students){
+        this.oldFilename = file;
+        this.list = students;
+    }
+```
 
  
 3. The Liskov substitution principle:
 
-4. The Interface segregation principle: 
+4. The Interface segregation principle:All classes use the interface methods that they need. No classes contain any unnecessary methods.
+If we look at : 
+Convention1To2Strategy.java
+Convention2RenameStrategy.java 
+NoConventionRenameStrategy.java 
 
-5. The Dependency inversion principle:
+```
+public class Convention1To2Strategy implements IChangeName{
+    private File oldFilename;
+    private List<Student> list;
+
+    public Convention1To2Strategy(File file, List<Student> students) {
+        this.oldFilename = file;
+        this.list = students;
+    }
+
+    @Override
+    public Student changePdfName(){}
+They all utilize the method from the interface they are implementing from. 
+
+5. The Dependency inversion principle: Open-Close principle and Liskov substitution is maintained in the program hence the dependency inversion principle. 
+
 
 
 # Class Diagram 
